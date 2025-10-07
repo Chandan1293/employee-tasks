@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>Homie — Employee Task Manager</title>
+  <link rel="icon" href="logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-left">
+      <img class="logo" src="logo.png" alt="Homie logo" />
+      <div class="brand-copy">
+        <h1>Employee Task Manager</h1>
+        <p>Track and manage team productivity</p>
+      </div>
+    </div>
+    <ul class="hero-stats">
+      <li><span id="statEmployees">0</span><label>Employees</label></li>
+      <!-- NEW: Priorities counter (open priority tasks) -->
+      <li><span id="statPriority">0</span><label>Priorities</label></li>
+      <li><span id="statCompleted">0</span><label>Completed</label></li>
+      <li><span id="statTasks">0</span><label>Total Tasks</label></li>
+    </ul>
+  </header>
+
+  <div class="toolbar">
+    <input id="searchInput" type="text" placeholder="Search employees, departments or tasks…" aria-label="Search"/>
+  </div>
+
+  <main class="container">
+    <section id="departmentSections" class="dept-sections"></section>
+
+    <section class="grid">
+      <div class="card add-employee" id="addEmployeeCard" role="button" tabindex="0">
+        <div class="add-fab">+</div>
+        <div class="add-text">Add New Employee</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Add Employee</h2>
+        <button class="icon-btn" id="closeModalBtn" aria-label="Close">✖</button>
+      </div>
+      <form id="addEmployeeForm" class="form-grid">
+        <label>
+          <span>Name</span>
+          <input type="text" name="name" required />
+        </label>
+        <label>
+          <span>Department</span>
+          <input type="text" name="department" required />
+        </label>
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+    </div>
+  </div>
+
+  <template id="employeeCardTemplate">
+    <div class="card employee-card" data-employee-id="">
+      <button class="icon-btn delete-employee" title="Delete employee" aria-label="Delete employee">✖</button>
+      <div class="emp-head">
+        <div class="avatar" aria-hidden="true">C</div>
+        <div class="emp-meta">
+          <div class="emp-name"></div>
+          <div class="emp-dept"></div>
+        </div>
+        <div class="emp-counts">
+          <span class="badge pending"></span>
+          <span class="badge total"></span>
+        </div>
+      </div>
+
+      <div class="progress">
+        <div class="progress-bar" style="width:0%"></div>
+      </div>
+
+      <ul class="task-list"></ul>
+
+      <form class="add-task-form">
+        <input type="text" class="task-input" placeholder="Add a new task…" required />
+        <button class="btn add" type="submit">+</button>
+      </form>
+    </div>
+  </template>
+
+  <template id="departmentSectionTemplate">
+    <section class="dept-section" data-dept="">
+      <h2 class="dept-title"></h2>
+      <div class="grid dept-grid"></div>
+    </section>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
